@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5fb">
+  <title>Список задач</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <span class="app-mark" aria-hidden="true">✓</span>
+      <h1>Список задач</h1>
+    </header>
+
+    <section class="task-panel" aria-label="Задачи">
+      <form class="task-form" id="task-form">
+        <label for="task-title">Новая задача</label>
+        <div class="form-controls">
+          <input id="task-title" name="title" type="text" placeholder="Например, купить продукты"
+                 autocomplete="off" aria-describedby="input-message">
+          <button class="add-button" type="submit">Добавить</button>
+        </div>
+        <p class="message" id="input-message" role="status"></p>
+      </form>
+
+      <p class="message" id="storage-message" role="status"></p>
+      <ul class="task-list" id="task-list" aria-label="Список задач"></ul>
+      <p class="empty-state" id="empty-state" role="status">Задач пока нет. Добавьте первую.</p>
+    </section>
+  </main>
+
+  <template id="task-template">
+    <li class="task">
+      <label class="task-label">
+        <input class="task-check" type="checkbox">
+        <span class="task-title"></span>
+      </label>
+      <button class="delete-button" type="button">Удалить</button>
+    </li>
+  </template>
+</body>
+</html>
