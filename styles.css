@@ -1,11 +1,14 @@
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;
-  color: #17213a;
-  background: #f3f5fb;
-  --accent: #354bc1;
-  --muted: #52617b;
-  --border: #dce2ef;
+  color: #172a22;
+  background: #edf1eb;
+  --accent: #286045;
+  --accent-hover: #194430;
+  --muted: #4a6054;
+  --border: #d3ded5;
+  --focus: #397755;
+  --error: #9c3d32;
 }
 
 * {
@@ -15,48 +18,52 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(ellipse at 50% 0, #e6ebff, transparent 38rem);
+  background: radial-gradient(ellipse at 50% 0, #f8faf6, transparent 46rem);
 }
 
 .app {
   width: min(100% - 2rem, 42rem);
   margin-inline: auto;
-  padding-block: clamp(2.5rem, 9vw, 6rem) 2rem;
+  padding-block: clamp(2rem, 8vw, 6rem) 2rem;
 }
 
 .app-header {
   display: flex;
   align-items: center;
-  gap: 0.875rem;
-  margin-bottom: 1.5rem;
+  gap: clamp(0.75rem, 3vw, 1.125rem);
+  margin-bottom: 0.875rem;
+  padding: clamp(1.125rem, 5vw, 2rem);
+  border-radius: 1.125rem;
+  background: linear-gradient(115deg, #17392b, #214b36);
+  color: #f9fcf8;
 }
 
 .app-mark {
   display: grid;
   flex: none;
-  width: 3rem;
+  width: clamp(2.375rem, 8vw, 3rem);
   aspect-ratio: 1;
   place-items: center;
-  border-radius: 0.95rem;
-  background: var(--accent);
-  color: #fff;
-  font-size: 1.5rem;
-  font-weight: 700;
+  border-radius: 50%;
+  background: #d7edbc;
+  color: #17392b;
+  font-size: 1.375rem;
+  font-weight: 750;
 }
 
 h1 {
   margin: 0;
-  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-size: clamp(1.625rem, 6vw, 3rem);
   line-height: 1.1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.045em;
 }
 
 .task-panel {
   padding: clamp(1rem, 4vw, 2rem);
   border: 1px solid var(--border);
-  border-radius: 1.25rem;
+  border-radius: 1.125rem;
   background: #fff;
-  box-shadow: 0 1rem 3rem rgb(24 43 114 / 8%);
+  box-shadow: 0 0.75rem 2rem rgb(26 56 41 / 7%);
 }
 
 .task-form > label {
@@ -78,7 +85,7 @@ button {
 
 #task-title,
 button {
-  min-height: 2.75rem;
+  min-height: 3rem;
   border: 1px solid transparent;
   border-radius: 0.625rem;
   padding: 0.625rem 0.875rem;
@@ -86,7 +93,8 @@ button {
 
 #task-title {
   width: 100%;
-  border-color: #9daac2;
+  border-color: #839a8a;
+  background: #fbfcfa;
   color: inherit;
 }
 
@@ -95,7 +103,7 @@ button {
 }
 
 #task-title[aria-invalid="true"] {
-  border-color: #a42a43;
+  border-color: var(--error);
 }
 
 button {
@@ -104,22 +112,23 @@ button {
 }
 
 .add-button {
+  padding-inline: 1.25rem;
   background: var(--accent);
   color: #fff;
 }
 
 .add-button:hover {
-  background: #283a9f;
+  background: var(--accent-hover);
 }
 
 :focus-visible {
-  outline: 3px solid #536aeb;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
 .message {
   margin: 0.5rem 0 0;
-  color: #a42a43;
+  color: var(--error);
   font-size: 0.9375rem;
 }
 
@@ -129,8 +138,8 @@ button {
 
 .task-list {
   display: grid;
-  gap: 0.625rem;
-  margin: 1.25rem 0 0;
+  gap: 0.5rem;
+  margin: 1.375rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -147,13 +156,17 @@ button {
   padding: 0.375rem 0.5rem 0.375rem 0.75rem;
   border: 1px solid var(--border);
   border-radius: 0.75rem;
-  background: #f7f8fd;
+  background: #fbfcfa;
+}
+
+.task:has(.task-check:checked) {
+  background: #ecf4e9;
 }
 
 .task-label {
   display: flex;
   align-items: center;
-  gap: 0.625rem;
+  gap: 0.75rem;
   min-height: 2.75rem;
   cursor: pointer;
 }
@@ -169,6 +182,7 @@ button {
 
 .task-title {
   min-width: 0;
+  padding-block: 0.25rem;
   overflow-wrap: anywhere;
 }
 
@@ -178,21 +192,23 @@ button {
 }
 
 .delete-button {
+  min-height: 2.75rem;
   padding-inline: 0.625rem;
   background: transparent;
-  color: #914058;
+  color: var(--error);
   font-size: 0.875rem;
 }
 
 .delete-button:hover {
-  background: #fceaf0;
+  background: #f8e9e5;
 }
 
 .empty-state {
-  margin: 1.25rem 0 0;
-  padding: 1.25rem 0.75rem;
-  border: 1px dashed #9daac2;
+  margin: 1.375rem 0 0;
+  padding: 1.625rem 0.75rem;
+  border: 1px dashed #91a795;
   border-radius: 0.75rem;
+  background: #f4f8f2;
   color: var(--muted);
   text-align: center;
 }
