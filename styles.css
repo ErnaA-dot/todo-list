@@ -28,10 +28,15 @@ body {
 }
 
 .app {
+  --poster-width: min(51vw, 66vh, 48rem);
+  --poster-width: min(51vw, 66svh, 48rem);
   position: relative;
   min-height: 100vh;
   min-height: 100svh;
   padding-block: clamp(2rem, 8vw, 5.5rem) 2.5rem;
+  /* These stops line up with the stripe in the poster's top row. */
+  background: linear-gradient(to right, transparent 81.3%, #020202 81.3% 98.3%, transparent 98.3%)
+    right top / var(--poster-width) 100% no-repeat;
 }
 
 .task-board {
@@ -235,6 +240,11 @@ button {
 .task-title {
   position: relative;
   min-width: 0;
+  color: var(--red);
+  font-family: var(--handwriting);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
   overflow-wrap: anywhere;
 }
 
@@ -301,8 +311,7 @@ button {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: min(51vw, 66vh, 48rem);
-  width: min(51vw, 66svh, 48rem);
+  width: var(--poster-width);
   overflow: hidden;
   pointer-events: none;
 }
@@ -321,6 +330,7 @@ button {
 
 @media (max-width: 55rem) {
   .app {
+    --poster-width: min(76vw, 26rem);
     display: flex;
     flex-direction: column;
     padding-bottom: 0;
@@ -335,7 +345,6 @@ button {
   .film-art {
     position: static;
     align-self: flex-end;
-    width: min(76vw, 26rem);
     margin-top: auto;
   }
 }
