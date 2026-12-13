@@ -139,7 +139,7 @@ button {
 }
 
 #task-title::placeholder {
-  color: var(--red);
+  color: #898989;
   opacity: 1;
 }
 
