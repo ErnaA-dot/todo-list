@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf1eb">
+  <meta name="theme-color" content="#f8df25">
   <title>Список задач</title>
-  <link rel="stylesheet" href="styles.css?v=2">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <main class="app">
     <header class="app-header">
-      <span class="app-mark" aria-hidden="true">✓</span>
+      <p class="chapter-label">Глава 01. Дела</p>
       <h1>Список задач</h1>
     </header>
 
@@ -29,11 +29,13 @@
       <p class="message" id="storage-message" role="status"></p>
       <ul class="task-list" id="task-list" aria-label="Список задач"></ul>
       <p class="empty-state" id="empty-state" role="status">Задач пока нет. Добавьте первую.</p>
+      <p class="chapter-result" id="chapter-result" role="status"></p>
     </section>
   </main>
 
   <template id="task-template">
     <li class="task">
+      <span class="task-number" aria-hidden="true"></span>
       <label class="task-label">
         <input class="task-check" type="checkbox">
         <span class="task-title"></span>

@@ -5,6 +5,7 @@ const inputMessage = document.querySelector('#input-message');
 const storageMessage = document.querySelector('#storage-message');
 const list = document.querySelector('#task-list');
 const emptyState = document.querySelector('#empty-state');
+const chapterResult = document.querySelector('#chapter-result');
 const template = document.querySelector('#task-template');
 
 let tasks = loadTasks();
@@ -32,8 +33,10 @@ function saveTasks() {
   }
 }
 
-function updateEmptyState() {
+function updateListStatus() {
   emptyState.hidden = tasks.length > 0;
+  const chapterCompleted = tasks.length > 0 && tasks.every(task => task.completed);
+  chapterResult.textContent = chapterCompleted ? 'Глава завершена' : '';
 }
 
 function clearInputError() {
@@ -52,7 +55,9 @@ function appendTask(task) {
 
   checkbox.addEventListener('change', () => {
     task.completed = checkbox.checked;
+    item.classList.toggle('just-completed', task.completed);
     saveTasks();
+    updateListStatus();
   });
 
   deleteButton.addEventListener('click', () => {
@@ -60,7 +65,7 @@ function appendTask(task) {
     tasks = tasks.filter(current => current !== task);
     item.remove();
     saveTasks();
-    updateEmptyState();
+    updateListStatus();
     (adjacentItem?.querySelector('.delete-button') ?? titleInput).focus();
   });
 
@@ -82,7 +87,7 @@ form.addEventListener('submit', event => {
   tasks.push(task);
   appendTask(task);
   saveTasks();
-  updateEmptyState();
+  updateListStatus();
   form.reset();
   clearInputError();
   titleInput.focus();
@@ -91,4 +96,4 @@ form.addEventListener('submit', event => {
 titleInput.addEventListener('input', clearInputError);
 
 tasks.forEach(appendTask);
-updateEmptyState();
+updateListStatus();
