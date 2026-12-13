@@ -21,7 +21,11 @@ body {
 }
 
 .app {
-  width: min(100% - 2rem, 49rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 3.75rem);
+  width: min(100% - 2rem, 76rem);
   margin-inline: auto;
   padding-block: clamp(2rem, 8vw, 5.5rem) 2.5rem;
 }
@@ -47,7 +51,7 @@ body {
 
 h1 {
   margin: 0;
-  font-size: clamp(2.1rem, 8.6vw, 5.6rem);
+  font-size: clamp(2.1rem, 7vw, 5.6rem);
   font-weight: 950;
   letter-spacing: -0.07em;
   line-height: 0.96;
@@ -253,6 +257,54 @@ button {
 .chapter-result:empty {
   margin: 0;
   padding: 0;
+}
+
+.film-art {
+  position: relative;
+  padding: 0 0 3rem 2rem;
+}
+
+.film-art img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+  box-shadow: 0.375rem 0.375rem 0 var(--ink);
+}
+
+.film-poster {
+  width: 100%;
+}
+
+.film-notebook {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 57%;
+  transform: rotate(-7deg);
+}
+
+@media (max-width: 55rem) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100% - 2rem, 42rem);
+  }
+
+  .film-art {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(0.75rem, 4vw, 1.5rem);
+    width: min(100%, 28rem);
+    padding: 0;
+    margin-inline: auto;
+  }
+
+  .film-notebook {
+    position: static;
+    width: 100%;
+    transform: none;
+  }
 }
 
 @media (max-width: 28rem) {

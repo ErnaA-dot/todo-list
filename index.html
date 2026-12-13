@@ -5,32 +5,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8df25">
   <title>Список задач</title>
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <main class="app">
-    <header class="app-header">
-      <p class="chapter-label">Глава 01. Дела</p>
-      <h1>Список задач</h1>
-    </header>
+    <div class="task-board">
+      <header class="app-header">
+        <p class="chapter-label">Глава 01. Дела</p>
+        <h1>Список задач</h1>
+      </header>
 
-    <section class="task-panel" aria-label="Задачи">
-      <form class="task-form" id="task-form">
-        <label for="task-title">Новая задача</label>
-        <div class="form-controls">
-          <input id="task-title" name="title" type="text" placeholder="Например, купить продукты"
-                 autocomplete="off" aria-describedby="input-message">
-          <button class="add-button" type="submit">Добавить</button>
-        </div>
-        <p class="message" id="input-message" role="status"></p>
-      </form>
+      <section class="task-panel" aria-label="Задачи">
+        <form class="task-form" id="task-form">
+          <label for="task-title">Новая задача</label>
+          <div class="form-controls">
+            <input id="task-title" name="title" type="text" placeholder="Например, Билл"
+                   autocomplete="off" aria-describedby="input-message">
+            <button class="add-button" type="submit">Добавить</button>
+          </div>
+          <p class="message" id="input-message" role="status"></p>
+        </form>
 
-      <p class="message" id="storage-message" role="status"></p>
-      <ul class="task-list" id="task-list" aria-label="Список задач"></ul>
-      <p class="empty-state" id="empty-state" role="status">Задач пока нет. Добавьте первую.</p>
-      <p class="chapter-result" id="chapter-result" role="status"></p>
-    </section>
+        <p class="message" id="storage-message" role="status"></p>
+        <ul class="task-list" id="task-list" aria-label="Список задач"></ul>
+        <p class="empty-state" id="empty-state" role="status">Задач пока нет. Добавьте первую.</p>
+        <p class="chapter-result" id="chapter-result" role="status"></p>
+      </section>
+    </div>
+
+    <div class="film-art">
+      <img class="film-poster" src="bride-poster.png" width="1000" height="1426"
+           alt="Невеста из «Убить Билла» в жёлтом костюме">
+      <img class="film-notebook" src="death-list.png" width="630" height="630"
+           alt="Записка из фильма. Пятый пункт — Билл.">
+    </div>
   </main>
 
   <template id="task-template">
