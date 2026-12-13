@@ -10,9 +10,9 @@
   color-scheme: light;
   font-family: system-ui, sans-serif;
   color: #141412;
-  background: #f8df25;
+  background: #fad81f;
   --ink: #141412;
-  --yellow: #f8df25;
+  --yellow: #fad81f;
   --paper: #fffaf0;
   --red: #a71c24;
   --muted: #625944;
@@ -25,18 +25,20 @@
 
 body {
   margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(132deg, transparent 0 64%, #1b1a15 64% 77%, transparent 77%);
 }
 
 .app {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
-  align-items: start;
-  gap: clamp(1.75rem, 4vw, 3.75rem);
-  width: min(100% - 2rem, 76rem);
-  margin-inline: auto;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
   padding-block: clamp(2rem, 8vw, 5.5rem) 2.5rem;
+}
+
+.task-board {
+  position: relative;
+  z-index: 1;
+  width: min(57%, 49rem);
+  margin-inline-start: clamp(1rem, 5vw, 5rem);
 }
 
 .app-header {
@@ -296,51 +298,45 @@ button {
 }
 
 .film-art {
-  position: relative;
-  padding: 0 0 3rem 2rem;
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(51vw, 66vh, 48rem);
+  width: min(51vw, 66svh, 48rem);
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.film-art img {
+.film-art picture {
   display: block;
-  max-width: 100%;
-  height: auto;
+  margin-right: -5%;
 }
 
 .film-poster {
+  display: block;
   width: 100%;
+  height: auto;
   mask-image: linear-gradient(to right, transparent, #000 13%);
-}
-
-.film-notebook {
-  border: 2px solid var(--ink);
-  box-shadow: 0.375rem 0.375rem 0 var(--ink);
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 57%;
-  transform: rotate(-7deg);
 }
 
 @media (max-width: 55rem) {
   .app {
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+  }
+
+  .task-board {
     width: min(100% - 2rem, 42rem);
+    margin-inline: auto;
+    margin-bottom: 1.5rem;
   }
 
   .film-art {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: clamp(0.75rem, 4vw, 1.5rem);
-    width: min(100%, 28rem);
-    padding: 0;
-    margin-inline: auto;
-  }
-
-  .film-notebook {
     position: static;
-    width: 100%;
-    transform: none;
+    align-self: flex-end;
+    width: min(76vw, 26rem);
+    margin-top: auto;
   }
 }
 
