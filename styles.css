@@ -53,6 +53,7 @@ body {
   border: 2px solid var(--ink);
   background: var(--ink);
   color: var(--yellow);
+  text-align: center;
   box-shadow: 0.375rem 0.375rem 0 var(--red);
 }
 
@@ -75,19 +76,47 @@ h1 {
 }
 
 .task-panel {
-  padding: clamp(0.875rem, 4vw, 2rem);
+  --paper-line: 1.75rem;
+  --paper-padding: clamp(0.875rem, 4vw, 2rem);
+  --paper-rule: rgb(144 115 73 / 20%);
+  position: relative;
+  padding: var(--paper-padding);
+  padding-inline-start: max(var(--paper-padding), 1.375rem);
   border: 2px solid var(--ink);
   background:
-    repeating-linear-gradient(to bottom, transparent 0 1.6875rem, rgb(144 115 73 / 16%) 1.6875rem 1.75rem)
-    var(--paper);
+    repeating-linear-gradient(
+      to bottom, transparent 0 calc(var(--paper-line) - 1px),
+      var(--paper-rule) calc(var(--paper-line) - 1px) var(--paper-line)
+    )
+    0 var(--paper-padding) / 100% 100% repeat var(--paper);
   box-shadow: 0.375rem 0.375rem 0 var(--ink);
+}
+
+.task-panel::before {
+  position: absolute;
+  inset: 0.375rem auto 0.375rem -0.875rem;
+  width: 2.125rem;
+  background-image:
+    radial-gradient(
+      ellipse 0.9rem 0.275rem at 47% 50%, transparent 55%,
+      #211e19 58% 69%, #d8cdb5 74% 84%, #373027 88% 98%, transparent 100%
+    ),
+    radial-gradient(
+      circle 0.34rem at 81% 50%, #31271d 0 65%, #9d8365 69% 90%, transparent 100%
+    );
+  background-size: 100% 2.75rem;
+  background-repeat: no-repeat space;
+  content: "";
+  pointer-events: none;
 }
 
 .task-form > label {
   position: relative;
-  display: block;
+  display: grid;
   width: fit-content;
-  margin-bottom: 0.8rem;
+  min-height: calc(2 * var(--paper-line));
+  place-items: center;
+  margin-inline: auto;
   color: var(--red);
   font-family: var(--handwriting);
   font-size: clamp(1.75rem, 4vw, 2.65rem);
@@ -99,7 +128,7 @@ h1 {
 .task-form > label::after {
   position: absolute;
   right: -0.125rem;
-  bottom: -0.2rem;
+  bottom: 0.4rem;
   left: 0;
   height: 2px;
   background: currentColor;
@@ -111,7 +140,8 @@ h1 {
 .form-controls {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.625rem;
+  grid-auto-rows: calc(2 * var(--paper-line));
+  column-gap: 0.625rem;
 }
 
 input,
@@ -129,15 +159,16 @@ button {
 
 #task-title {
   width: 100%;
-  padding-block: 0.3rem;
-  border-color: transparent transparent var(--ink);
-  background: #fffdf6;
+  padding: var(--paper-line) 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--muted);
+  background: transparent;
   color: var(--red);
   caret-color: var(--red);
   font-family: var(--handwriting);
   font-size: 1.625rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: var(--paper-line);
 }
 
 #task-title::placeholder {
@@ -155,6 +186,7 @@ button {
 }
 
 .add-button {
+  align-self: center;
   padding-inline: 1.25rem;
   background: var(--yellow);
   color: var(--ink);
@@ -171,13 +203,10 @@ button {
 }
 
 .message {
-  margin: 0.5rem 0 0;
+  margin: 0;
   color: var(--red);
   font-size: 0.9375rem;
-}
-
-.message:empty {
-  margin: 0;
+  line-height: var(--paper-line);
 }
 
 .task-list {
@@ -287,14 +316,18 @@ button {
 }
 
 .empty-state {
-  margin: 1rem 0 0;
-  padding: 0.625rem 0.625rem 0;
-  color: var(--muted);
+  margin: var(--paper-line) 0 0;
+  padding-inline: 0.375rem;
   text-align: center;
 }
 
 .empty-state p {
   margin: 0;
+  color: var(--red);
+  font-family: var(--handwriting);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: var(--paper-line);
 }
 
 .empty-state-charm {
