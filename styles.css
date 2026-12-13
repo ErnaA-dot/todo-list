@@ -1,3 +1,11 @@
+@font-face {
+  font-family: Caveat;
+  src: url("Caveat.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   font-family: system-ui, sans-serif;
@@ -8,6 +16,7 @@
   --paper: #fffaf0;
   --red: #a71c24;
   --muted: #625944;
+  --handwriting: Caveat, "Segoe Print", cursive;
 }
 
 * {
@@ -66,9 +75,28 @@ h1 {
 }
 
 .task-form > label {
+  position: relative;
   display: block;
-  margin-bottom: 0.5rem;
-  font-weight: 800;
+  width: fit-content;
+  margin-bottom: 0.8rem;
+  color: var(--red);
+  font-family: var(--handwriting);
+  font-size: clamp(1.75rem, 4vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.task-form > label::after {
+  position: absolute;
+  right: -0.125rem;
+  bottom: -0.2rem;
+  left: 0;
+  height: 2px;
+  background: currentColor;
+  content: "";
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
 }
 
 .form-controls {
@@ -92,12 +120,20 @@ button {
 
 #task-title {
   width: 100%;
-  background: #fff;
-  color: inherit;
+  padding-block: 0.3rem;
+  border-color: transparent transparent var(--ink);
+  background: #fffdf6;
+  color: var(--red);
+  caret-color: var(--red);
+  font-family: var(--handwriting);
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 #task-title::placeholder {
-  color: var(--muted);
+  color: var(--red);
+  opacity: 1;
 }
 
 #task-title[aria-invalid="true"] {
@@ -268,15 +304,16 @@ button {
   display: block;
   max-width: 100%;
   height: auto;
-  border: 2px solid var(--ink);
-  box-shadow: 0.375rem 0.375rem 0 var(--ink);
 }
 
 .film-poster {
   width: 100%;
+  mask-image: linear-gradient(to right, transparent, #000 13%);
 }
 
 .film-notebook {
+  border: 2px solid var(--ink);
+  box-shadow: 0.375rem 0.375rem 0 var(--ink);
   position: absolute;
   bottom: 0;
   left: 0;
