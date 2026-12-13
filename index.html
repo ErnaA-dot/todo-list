@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fad81f">
   <title>Список задач</title>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
   <script src="app.js?v=3" defer></script>
 </head>
 <body>
@@ -29,7 +29,10 @@
 
         <p class="message" id="storage-message" role="status"></p>
         <ul class="task-list" id="task-list" aria-label="Список задач"></ul>
-        <p class="empty-state" id="empty-state" role="status">Начни с того, что давно пора вычеркнуть</p>
+        <div class="empty-state" id="empty-state">
+          <p role="status">Начни с того, что давно пора вычеркнуть</p>
+          <img class="empty-state-charm" src="wagon-charm.png" width="450" height="300" alt="">
+        </div>
         <p class="chapter-result" id="chapter-result" role="status"></p>
       </section>
     </div>

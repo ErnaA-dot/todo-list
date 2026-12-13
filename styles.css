@@ -291,6 +291,18 @@ button {
   text-align: center;
 }
 
+.empty-state p {
+  margin: 0;
+}
+
+.empty-state-charm {
+  display: block;
+  width: clamp(7.5rem, 24vw, 10rem);
+  max-width: 100%;
+  height: auto;
+  margin: 0.75rem auto 0;
+}
+
 .chapter-result {
   margin: 1rem 0 0;
   padding: 0.75rem;
