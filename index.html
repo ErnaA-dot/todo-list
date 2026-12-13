@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fad81f">
   <title>Список задач</title>
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
   <script src="app.js?v=3" defer></script>
 </head>
 <body>
   <main class="app">
     <div class="task-board">
       <header class="app-header">
-        <p class="chapter-label">Глава 01. Дела</p>
-        <h1>Список задач</h1>
+        <p class="chapter-label">Глава первая</p>
+        <h1 class="cut-title" aria-label="Список задач">
+          <span aria-hidden="true">Список задач</span>
+          <span aria-hidden="true">Список задач</span>
+        </h1>
       </header>
 
       <section class="task-panel" aria-label="Задачи">
@@ -31,7 +34,7 @@
         <ul class="task-list" id="task-list" aria-label="Список задач"></ul>
         <div class="empty-state" id="empty-state">
           <p role="status">Начни с того, что давно пора вычеркнуть</p>
-          <img class="empty-state-charm" src="wagon-charm.png" width="450" height="300" alt="">
+          <img class="empty-state-charm" src="wagon-wordmark.png" width="650" height="216" alt="">
         </div>
         <p class="chapter-result" id="chapter-result" role="status"></p>
       </section>
